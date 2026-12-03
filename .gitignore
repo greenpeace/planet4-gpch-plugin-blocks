@@ -1,4 +1,6 @@
 .idea
 assets/css/source/.sass-cache
+.sass-cache
 node_modules
 vendor
+.DS_Store
