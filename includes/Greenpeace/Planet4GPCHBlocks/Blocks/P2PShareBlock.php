@@ -102,6 +102,13 @@ class P2PShareBlock extends BaseBlock {
 						'planet4-gpch-plugin-blocks'
 					),
 				],
+				'shareTextShort' => [
+					'type'    => 'string',
+					'default' => __(
+						'I just signed this petition, it\'s a very important topic. Click here to sign it also: ',
+						'planet4-gpch-plugin-blocks'
+					),
+				],
 				'whatsAppSmsCTA' => [
 					'type'    => 'string',
 					'default' => __(
