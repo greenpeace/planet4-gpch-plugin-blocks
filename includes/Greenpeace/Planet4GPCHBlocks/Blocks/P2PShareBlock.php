@@ -337,10 +337,8 @@ class P2PShareBlock extends BaseBlock {
 			}
 
 			// Replace CTA_LINK in email text
-			$link = $this->block_attributes['shareLink'];
-
-			if ( $link !== null ) {
-				$cta_link = $this->get_shortened_link( $link['url'], 'email', true, $data['postId'] );
+			if ( ! empty( $this->block_attributes['shareLink']['url'] ) ) {
+				$cta_link = $this->get_shortened_link( $this->block_attributes['shareLink']['url'], 'email', true, $data['postId'] );
 			} else {
 				$cta_link = '';
 			}
