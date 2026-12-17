@@ -102,6 +102,13 @@ class P2PShareBlock extends BaseBlock {
 						'planet4-gpch-plugin-blocks'
 					),
 				],
+				'shareTextShort' => [
+					'type'    => 'string',
+					'default' => __(
+						'I just signed this petition, it\'s a very important topic. Click here to sign it also: ',
+						'planet4-gpch-plugin-blocks'
+					),
+				],
 				'whatsAppSmsCTA' => [
 					'type'    => 'string',
 					'default' => __(
@@ -168,7 +175,7 @@ class P2PShareBlock extends BaseBlock {
 			'attributes'      => $block_attributes,
 			'whatsAppMessage' => $this->get_share_message( 'whatsapp' ),
 			'whatsAppLink'    => $this->generate_whatsapp_share_link( $this->get_share_message( 'whatsapp' ) ),
-			'telegramLink'    => $this->generate_telegram_share_link( $this->get_shortened_link( $block_attributes['shareLink']['url'], 'telegram', true ), $this->get_share_message( 'telegram' ) ),
+			'telegramLink'    => ! empty( $block_attributes['shareLink']['url'] ) ? $this->generate_telegram_share_link( $this->get_shortened_link( $block_attributes['shareLink']['url'], 'telegram', true ), $this->get_share_message( 'telegram' ) ) : '',
 			'smsMessage'      => $this->get_share_message( 'sms' ),
 			'signalMessage'   => $this->get_share_message( 'signal' ),
 			'threemaMessage'  => $this->get_share_message( 'threema' ),
@@ -330,10 +337,8 @@ class P2PShareBlock extends BaseBlock {
 			}
 
 			// Replace CTA_LINK in email text
-			$link = $this->block_attributes['shareLink'];
-
-			if ( $link !== null ) {
-				$cta_link = $this->get_shortened_link( $link['url'], 'email', true, $data['postId'] );
+			if ( ! empty( $this->block_attributes['shareLink']['url'] ) ) {
+				$cta_link = $this->get_shortened_link( $this->block_attributes['shareLink']['url'], 'email', true, $data['postId'] );
 			} else {
 				$cta_link = '';
 			}
@@ -392,14 +397,8 @@ class P2PShareBlock extends BaseBlock {
 			$text = $this->block_attributes['shareText'];
 		}
 
-		if ( array_key_exists( 'shareLink', $this->block_attributes ) ) {
-			$link = $this->block_attributes['shareLink'];
-		} else {
-			$link = null;
-		}
-
-		if ( $link !== null ) {
-			$link = $this->get_shortened_link( $link['url'], $channel, true, $postID );
+		if ( ! empty( $this->block_attributes['shareLink']['url'] ) ) {
+			$link = $this->get_shortened_link( $this->block_attributes['shareLink']['url'], $channel, true, $postID );
 		} else {
 			$link = '';
 		}
