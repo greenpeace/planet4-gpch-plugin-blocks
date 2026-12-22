@@ -149,6 +149,12 @@ class FormEntriesBlock extends BaseBlock {
 				true,
 				false
 			);
+			wp_localize_script( 'planet4-gpch-blocks-form-entries', 'gpchBlocks', array(
+				'restURL'   => rest_url(),
+				'restNonce' => wp_create_nonce( 'wp_rest' ),
+				'postID'    => get_the_ID(),
+				'pluginUrl' => P4_GPCH_PLUGIN_BLOCKS_BASE_URL,
+			) );
 		}
 	}
 

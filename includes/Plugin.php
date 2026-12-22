@@ -111,7 +111,7 @@ class Planet4_GPCH_Plugin_Blocks {
 
 
 	/**
-	 * Enqueue our scripts
+	 * Enqueue our stylesheet.
 	 */
 	public function enqueue_scripts() {
 		$file = '/assets/css/style.css';
@@ -121,26 +121,6 @@ class Planet4_GPCH_Plugin_Blocks {
 			null,
 			filemtime( P4_GPCH_PLUGIN_BLOCKS_BASE_PATH . $file )
 		);
-
-		$js = 'assets/js/blocks.js';
-
-		wp_enqueue_script( 'planet4-gpch-blocks-js',
-			P4_GPCH_PLUGIN_BLOCKS_BASE_URL . $js,
-			[],
-			filemtime( P4_GPCH_PLUGIN_BLOCKS_BASE_PATH . $js ),
-			true );
-
-		wp_localize_script( 'planet4-gpch-blocks-js', 'gpchBlocks', array(
-			'restURL'   => rest_url(),
-			'restNonce' => wp_create_nonce( 'wp_rest' ),
-			'postID'    => get_the_ID(),
-			'pluginUrl' => P4_GPCH_PLUGIN_BLOCKS_BASE_URL,
-		) );
-
-		// Make the assets URL available in JS
-		$script = 'var gpchBlocksAssetsURL = "' . P4_GPCH_PLUGIN_BLOCKS_BASE_URL . 'assets/"';
-
-		wp_add_inline_script( 'planet4-gpch-blocks-js', $script, 'before' );
 	}
 
 	/**
