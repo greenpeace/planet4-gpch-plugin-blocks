@@ -57,7 +57,6 @@ class Planet4_GPCH_Plugin_Blocks {
             new Blocks\DreampeaceSlideBlock(),
 			new Blocks\FormProgressBarBlock(),
 			new Blocks\FormCounterTextBlock(),
-			new Blocks\EventsBlock(),
 			new Blocks\NewsletterBlock(),
 			new Blocks\SpacerBlock(),
 			new Blocks\MagazineArticlesBlock(),
