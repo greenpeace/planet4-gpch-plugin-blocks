@@ -49,8 +49,6 @@
 		"@wordpress/element": "^10.4.1",
 		"@wordpress/i18n": "^7.4.1",
 		"animejs": "^5.1.0",
-		"classnames": "^2.5.1",
-		"libphonenumber-js": "^1.13.19",
 		"swiped-events": "^1.2.0",
 		"wait-for-element-transition": "^3.3.1"
 	}
