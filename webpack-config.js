@@ -23,7 +23,6 @@ const frontendConfig = Object.assign({}, config, {
 	entry: {
 		// Frontend JS for blocks
 		bsBingo: './src/blocks/BSBingo/BSBingoBlock-frontend.js',
-		p2pShare: './src/blocks/P2PShare/P2PShareBlock-frontend.js',
 		formEntries: './src/blocks/FormEntries/FormEntriesBlock-frontend.js',
 		dreampeaceCover: './src/blocks/DreampeaceCover/DreampeaceCoverBlock-frontend.js',
 		dreampeaceSlide: './src/blocks/DreampeaceSlide/DreampeaceSlideBlock-frontend.js',

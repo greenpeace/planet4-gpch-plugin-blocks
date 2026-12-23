@@ -52,7 +52,6 @@ class Planet4_GPCH_Plugin_Blocks {
 		// Load Blocks
 		$this->blocks = [
 			new Blocks\BSBingoBlock(),
-			new Blocks\P2PShareBlock(),
 			new Blocks\FormEntriesBlock(),
             new Blocks\DreampeaceCoverBlock(),
             new Blocks\DreampeaceSlideBlock(),
